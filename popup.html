@@ -1,16 +1,71 @@
 <!DOCTYPE html>
-  <html>
-    <head>
-      <style>
-        button {
-          height: 30px;
-          width: 30px;
-          outline: none;
-        }
-      </style>
-    </head>
-    <body>
-      <button id="open_options">Blacklisteds</button>
-      <script src="./popup.js"></script>
-    </body>
-  </html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>NFYT</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body class="popup">
+  <header>
+    <div class="inner">
+      <h1>Noise Free YouTube</h1>
+      <p id="summary" role="status"></p>
+      <div id="noise" data-bars="60" aria-hidden="true"></div>
+    </div>
+  </header>
+  <main class="inner">
+    <fieldset>
+      <legend>Hide on YouTube</legend>
+      <label class="filter" for="hideShorts">
+        <span class="filter-name">Shorts</span>
+        <span class="filter-about" id="hideShorts-about">Shelves, search results, the sidebar link and channel tabs</span>
+        <input type="checkbox" role="switch" id="hideShorts" aria-describedby="hideShorts-about">
+      </label>
+      <label class="filter" for="hideMixes">
+        <span class="filter-name">Mixes</span>
+        <span class="filter-about" id="hideMixes-about">Endless auto-generated playlists</span>
+        <input type="checkbox" role="switch" id="hideMixes" aria-describedby="hideMixes-about">
+      </label>
+      <label class="filter" for="hidePlayables">
+        <span class="filter-name">Playables</span>
+        <span class="filter-about" id="hidePlayables-about">Mini games on the home page and in the sidebar</span>
+        <input type="checkbox" role="switch" id="hidePlayables" aria-describedby="hidePlayables-about">
+      </label>
+      <label class="filter" for="hideSuggested">
+        <span class="filter-name">Suggested videos</span>
+        <span class="filter-about" id="hideSuggested-about">The list beside a video and the grid when it ends</span>
+        <input type="checkbox" role="switch" id="hideSuggested" aria-describedby="hideSuggested-about">
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Work hours</legend>
+      <label class="filter" for="blockWorkHours">
+        <span class="filter-name">Work hours</span>
+        <span class="filter-about" id="blockWorkHours-about">Remind me to work when I open YouTube</span>
+        <input type="checkbox" role="switch" id="blockWorkHours" aria-describedby="blockWorkHours-about">
+      </label>
+      <div class="hours" id="hours">
+        <label for="workStart">From</label>
+        <input type="time" id="workStart" required>
+        <label for="workEnd">to</label>
+        <input type="time" id="workEnd" required>
+      </div>
+    </fieldset>
+    <section>
+      <form data-list="channels">
+        <label for="add-channels">Block a channel</label>
+        <div class="add">
+          <input id="add-channels" type="text" placeholder="Name or @handle" autocomplete="off" spellcheck="false">
+          <button type="submit">Block</button>
+        </div>
+      </form>
+      <button type="button" class="link" id="blocked-count">Edit block list</button>
+    </section>
+    <p id="error" role="alert"></p>
+  </main>
+  <script src="settings.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
