@@ -4,7 +4,11 @@ const FILTERS = [
   ['hideMixes', 'Mixes'],
   ['hidePlayables', 'Playables'],
   ['hideSuggested', 'suggested videos'],
+  ['hideFbReels', 'Reels'],
+  ['hideFbAds', 'Facebook ads'],
 ];
+const GATES = ['blockWorkHours', 'blockFbWorkHours'];
+const SWITCHES = [...FILTERS.map(([key]) => key), ...GATES];
 const HOURS = ['workStart', 'workEnd'];
 
 let settings;
@@ -40,11 +44,10 @@ function drawNoise() {
 }
 
 function render() {
-  for (const [key] of FILTERS) {
+  for (const key of SWITCHES) {
     document.getElementById(key).checked = settings[key];
   }
-  document.getElementById('blockWorkHours').checked = settings.blockWorkHours;
-  document.getElementById('hours').hidden = !settings.blockWorkHours;
+  document.getElementById('hours').hidden = !GATES.some((key) => settings[key]);
   for (const key of HOURS) {
     const input = document.getElementById(key);
     // Leave a time alone while it is being typed.
@@ -105,10 +108,9 @@ async function addEntries(event) {
   drawNoise();
   render();
 
-  for (const [key] of FILTERS) {
+  for (const key of SWITCHES) {
     document.getElementById(key).addEventListener('change', (e) => save({ [key]: e.target.checked }));
   }
-  document.getElementById('blockWorkHours').addEventListener('change', (e) => save({ blockWorkHours: e.target.checked }));
   for (const key of HOURS) {
     const input = document.getElementById(key);
     input.addEventListener('change', () => input.value && save({ [key]: input.value }));

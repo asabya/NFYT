@@ -1,0 +1,27 @@
+/* facebook.js sets the data-nfyt-* attributes. The ones on <html> switch each
+   group of rules on and off without reloading the page. */
+
+/* Posts keep their place in the page at no height, because the feed watches
+   their position to decide when to load more. */
+html[data-nfyt-fb-ads] [data-nfyt-post~="ad"],
+html[data-nfyt-fb-reels] :is([data-nfyt-post~="reel"], [data-nfyt-shelf]) {
+  display: block !important;
+  visibility: hidden !important;
+  overflow: hidden !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* Ads in the right column and in Marketplace */
+html[data-nfyt-fb-ads] [data-nfyt-ad] { display: none !important; }
+
+/* Reels: top bar and sidebar links, "see all" links, profile tabs */
+html[data-nfyt-fb-reels] :is(
+  :is([role="navigation"], [role="banner"]) li:not(:has(li)):has(a:is([href^="/reel/"], [href*=".facebook.com/reel/"], [aria-label="Reels"])),
+  :is([role="navigation"], [role="banner"]) a:is([href^="/reel/"], [href*=".facebook.com/reel/"], [aria-label="Reels"]),
+  a:is([href="/reel/"], [href^="/reel/?"], [href$=".facebook.com/reel/"], [href*=".facebook.com/reel/?"]),
+  a[role="tab"]:is([href*="/reels"], [href*="sk=reels"])
+) { display: none !important; }

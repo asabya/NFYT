@@ -36,7 +36,7 @@ h1 { margin: 0; font-size: 1.3em; font-weight: 700; line-height: 1.2; letter-spa
 #summary { margin: 4px 0 0; color: #c9cff5; }
 
 #noise { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.popup #noise { height: 40px; }
+.popup #noise { height: 22px; }
 .options #noise { height: 120px; }
 #noise i {
   width: 2px;
@@ -50,7 +50,9 @@ h1 { margin: 0; font-size: 1.3em; font-weight: 700; line-height: 1.2; letter-spa
 
 /* Filters */
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+legend { padding: 20px 0 0; color: var(--soft); font-size: 0.875em; font-weight: 600; }
+.popup legend { padding-top: 10px; }
+.options legend { padding-top: 32px; }
 .filter {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -59,9 +61,10 @@ legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-pat
   border-bottom: 1px solid var(--line);
   cursor: pointer;
 }
-.popup .filter { padding: 9px 0; }
+.popup .filter { padding: 4px 0; }
+.popup .filter-about { display: none; } /* Popups can't be taller than 600px. */
 .options .filter { padding: 18px 0; }
-.filter-name { font-weight: 600; }
+.filter-name { align-self: center; font-weight: 600; }
 .filter-about, .about { color: var(--soft); font-size: 0.875em; }
 .filter-about { grid-column: 1; text-wrap: balance; }
 
@@ -78,6 +81,7 @@ input[role="switch"] {
   cursor: pointer;
   transition: background-color 0.15s;
 }
+.popup input[role="switch"] { grid-row: 1; }
 input[role="switch"]::before {
   content: "";
   display: block;
@@ -93,10 +97,13 @@ input[role="switch"]:checked::before { transform: translateX(16px); background: 
 .filter:has(+ .hours:not([hidden])) { border-bottom: 0; }
 .hours { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
 .hours[hidden] { display: none; }
-.popup .hours input { flex: 1; min-width: 0; padding-block: 5px; }
+.popup .hours { padding-bottom: 8px; }
+.popup .hours input { flex: 1; min-width: 0; padding-block: 3px; }
 
 /* Block lists */
 section { padding: 12px 0; }
+.popup section { padding: 10px 0; }
+.popup .link { margin-top: 8px; }
 .options section { padding: 32px 0 0; }
 form > label { display: block; font-weight: 600; }
 .about { margin: 2px 0 0; }
