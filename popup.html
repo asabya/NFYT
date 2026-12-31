@@ -10,14 +10,14 @@
 <body class="popup">
   <header>
     <div class="inner">
-      <h1>Noise Free YouTube</h1>
+      <h1>Noise Free YouTube &amp; Facebook</h1>
       <p id="summary" role="status"></p>
       <div id="noise" data-bars="60" aria-hidden="true"></div>
     </div>
   </header>
   <main class="inner">
     <fieldset>
-      <legend>Hide on YouTube</legend>
+      <legend>YouTube</legend>
       <label class="filter" for="hideShorts">
         <span class="filter-name">Shorts</span>
         <span class="filter-about" id="hideShorts-about">Shelves, search results, the sidebar link and channel tabs</span>
@@ -40,11 +40,29 @@
       </label>
     </fieldset>
     <fieldset>
-      <legend>Work hours</legend>
+      <legend>Facebook</legend>
+      <label class="filter" for="hideFbReels">
+        <span class="filter-name">Reels</span>
+        <span class="filter-about" id="hideFbReels-about">Posts with reels, the sidebar link and profile tabs</span>
+        <input type="checkbox" role="switch" id="hideFbReels" aria-describedby="hideFbReels-about">
+      </label>
+      <label class="filter" for="hideFbAds">
+        <span class="filter-name">Ads</span>
+        <span class="filter-about" id="hideFbAds-about">Sponsored posts, the right column and Marketplace</span>
+        <input type="checkbox" role="switch" id="hideFbAds" aria-describedby="hideFbAds-about">
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Work hours reminder</legend>
       <label class="filter" for="blockWorkHours">
-        <span class="filter-name">Work hours</span>
+        <span class="filter-name">YouTube</span>
         <span class="filter-about" id="blockWorkHours-about">Remind me to work when I open YouTube</span>
         <input type="checkbox" role="switch" id="blockWorkHours" aria-describedby="blockWorkHours-about">
+      </label>
+      <label class="filter" for="blockFbWorkHours">
+        <span class="filter-name">Facebook</span>
+        <span class="filter-about" id="blockFbWorkHours-about">Remind me to work when I open Facebook</span>
+        <input type="checkbox" role="switch" id="blockFbWorkHours" aria-describedby="blockFbWorkHours-about">
       </label>
       <div class="hours" id="hours">
         <label for="workStart">From</label>
@@ -55,7 +73,7 @@
     </fieldset>
     <section>
       <form data-list="channels">
-        <label for="add-channels">Block a channel</label>
+        <label for="add-channels">Block a YouTube channel</label>
         <div class="add">
           <input id="add-channels" type="text" placeholder="Name or @handle" autocomplete="off" spellcheck="false">
           <button type="submit">Block</button>

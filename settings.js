@@ -4,7 +4,10 @@ const DEFAULT_SETTINGS = {
   hideMixes: true,
   hidePlayables: true,
   hideSuggested: false,
-  blockWorkHours: false,
+  hideFbReels: true,
+  hideFbAds: true,
+  blockWorkHours: false, // On YouTube.
+  blockFbWorkHours: false,
   workStart: '09:00', // 24-hour local time, as <input type="time"> gives it
   workEnd: '17:00',
   channels: [],
